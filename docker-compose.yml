@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: transport-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-transport}
+      POSTGRES_USER: ${DB_USER:-transport}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-transport123}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-transport} -d ${DB_NAME:-transport}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: transport-app
+    depends_on:
+      db:
+        condition: service_healthy   # espera a que Postgres este listo de verdad
+    ports:
+      - "8080:8080"
+    environment:
+      # Spring convierte estas variables a propiedades (relaxed binding)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${DB_NAME:-transport}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-transport}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-transport123}
+      # Propiedades propias: ajusta los nombres a los de tu application.yml
+      APP_JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-por-uno-de-al-menos-32-caracteres}
+      APP_STORAGE_PATH: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:
