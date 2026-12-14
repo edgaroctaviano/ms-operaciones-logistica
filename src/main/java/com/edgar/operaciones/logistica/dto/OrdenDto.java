@@ -56,10 +56,11 @@ public class OrdenDto {
 		this.destino = destino;
 	}
 
-	public OrdenDto(@NotBlank(message = "Estatus no debe estar  vacio") String status, String createdAt,
+	public OrdenDto(UUID id,@NotBlank(message = "Estatus no debe estar  vacio") String status, String createdAt,
 			@NotBlank(message = "Origen no debe estar  vacio") String origin,
 			@NotBlank(message = "Destino no debe estar  vacio") String destino) {
 		super();
+		this.id = id;
 		this.status = status;
 		this.createdAt = createdAt;
 		this.origin = origin;

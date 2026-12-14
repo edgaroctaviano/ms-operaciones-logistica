@@ -54,9 +54,9 @@ public class ConductorServiceImpl implements ConductoresService {
 	}
 
 	@Override
-	public ResponseEntity<OperacionExitosa> buscaConductor(boolean activo) {
+	public ResponseEntity<OperacionExitosa> buscaConductor(boolean activo, UUID id) {
 		OperacionExitosa op = null;
-		ConductorDto dto = new ConductorDto(activo);
+		ConductorDto dto = new ConductorDto(activo, id);
 		Example<ConductorDto> examp = Example.of(dto);
 
 		List<ConductorDto> list = repo.findAll(examp);

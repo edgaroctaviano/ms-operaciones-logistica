@@ -15,6 +15,6 @@ public interface OrderService {
 
 	public Object consultaId(UUID id);
 
-	public ResponseEntity<OperacionExitosa> consulta(String estatus, String fecha, String origen, String destino);
+	public ResponseEntity<OperacionExitosa> consulta(UUID id, String estatus, String fecha, String origen, String destino);
 
 }

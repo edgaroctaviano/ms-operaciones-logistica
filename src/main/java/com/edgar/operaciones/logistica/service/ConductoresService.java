@@ -11,7 +11,7 @@ public interface ConductoresService {
 	
 	public ResponseEntity<OperacionExitosa> creaConductor (Conductor body);
 	
-	public ResponseEntity<OperacionExitosa> buscaConductor(boolean activo);
+	public ResponseEntity<OperacionExitosa> buscaConductor(boolean activo, UUID id);
 	
 	public OperacionExitosa actualizaConductor(UUID id, boolean activo);
 

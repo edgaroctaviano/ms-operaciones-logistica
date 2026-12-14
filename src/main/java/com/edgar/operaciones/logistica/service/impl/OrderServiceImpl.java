@@ -77,9 +77,9 @@ public class OrderServiceImpl implements OrderService {
 	}
 
 	@Override
-	public ResponseEntity<OperacionExitosa> consulta(String estatus, String fecha, String origen, String destino) {
+	public ResponseEntity<OperacionExitosa> consulta(UUID id, String estatus, String fecha, String origen, String destino) {
 		try {
-			OrdenDto dto = new OrdenDto(estatus, fecha, origen, destino);
+			OrdenDto dto = new OrdenDto(id, estatus, fecha, origen, destino);
 			Example<OrdenDto> examp = Example.of(dto);
 			List<OrdenDto> lista = repo.findAll(examp);
 			

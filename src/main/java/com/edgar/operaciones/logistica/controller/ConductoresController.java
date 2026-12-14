@@ -39,18 +39,16 @@ public class ConductoresController {
 	}
 
 	@GetMapping("/activos")
-	public ResponseEntity<OperacionExitosa> creaConductor() {
+	public ResponseEntity<OperacionExitosa> creaConductor(@PathParam(value="id") UUID id) {
 
-		return serv.buscaConductor(true);
+		return serv.buscaConductor(true, id);
 	}
 
 	@PutMapping("/{id}")
 	public ResponseEntity<OperacionExitosa> actualizaConductor(@PathVariable UUID id,
 			@PathParam(value = "ativo") boolean activo) {
 
-		OperacionExitosa op = serv.actualizaConductor(id, activo);
-
-		return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
+		return new ResponseEntity<OperacionExitosa>(serv.actualizaConductor(id, activo), HttpStatus.OK);
 	}
 
 }

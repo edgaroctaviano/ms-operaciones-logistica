@@ -35,8 +35,9 @@ public class ConductorDto {
 	private String numeroLicencia;
 	private boolean activo;
 
-	public ConductorDto(boolean activo) {
+	public ConductorDto(boolean activo, UUID id) {
 		this.activo = activo;
+		this.id = id;
 	}
 
 	public ConductorDto(String numeroLicencia, boolean activo) {

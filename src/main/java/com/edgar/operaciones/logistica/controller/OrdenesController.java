@@ -35,8 +35,7 @@ public class OrdenesController {
 	@PostMapping
 	public ResponseEntity<OperacionExitosa> creaOrden(@Valid @RequestBody Orden dto) {
 
-		OperacionExitosa op = service.crearOrden(dto);
-		return new ResponseEntity<OperacionExitosa>(op, HttpStatus.CREATED);
+		return new ResponseEntity<OperacionExitosa>(service.crearOrden(dto), HttpStatus.CREATED);
 	}
 
 	@PutMapping("/crear/{id}")
@@ -70,10 +69,10 @@ public class OrdenesController {
 	}
 
 	@GetMapping
-	public Object consultaOrdenFiltros(@PathParam(value = "status") String estatus, @PathParam(value = "fecha") String fecha,
+	public Object consultaOrdenFiltros(@PathParam(value="id") UUID id, @PathParam(value = "status") String estatus, @PathParam(value = "fecha") String fecha,
 			@PathParam(value = "origen") String origen, @PathParam(value = "destino") String destino) {
 
-		return service.consulta(estatus, fecha, origen, destino);
+		return service.consulta(null,estatus, fecha, origen, destino);
 	}
 
 }
