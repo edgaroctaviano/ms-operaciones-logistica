@@ -1,1 +1,7 @@
 /Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/ApplicationTests.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/controller/ConductoresControllerTest.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/controller/LogisticaControllerTest.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/controller/OrdenesControllerTest.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/service/impl/ConductoresServImplTest.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/service/impl/LogisticaServImplTest.java
+/Users/eddy/Documents/GitHub/ms-operaciones-logistica/src/test/java/com/edgar/operaciones/logistica/service/impl/OrdenesServImplTest.java

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrderServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.edgar.operaciones.logistica.service.impl</a> &gt; <span class="el_source">OrderServiceImpl.java</span></div><h1>OrderServiceImpl.java</h1><pre class="source lang-java linenums">package com.edgar.operaciones.logistica.service.impl;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.domain.Example;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.edgar.operaciones.logistica.constantes.Constantes;
+import com.edgar.operaciones.logistica.dto.OrdenDto;
+import com.edgar.operaciones.logistica.dto.registry.OperacionExitosa;
+import com.edgar.operaciones.logistica.exception.EnumMessage;
+import com.edgar.operaciones.logistica.exception.GenericException;
+import com.edgar.operaciones.logistica.model.Orden;
+import com.edgar.operaciones.logistica.repository.OrderRepository;
+import com.edgar.operaciones.logistica.service.OrderService;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+<span class="fc" id="L24">@Slf4j</span>
+public class OrderServiceImpl implements OrderService {
+
+	private final OrderRepository repo;
+
+<span class="fc" id="L29">	public OrderServiceImpl(OrderRepository repo) {</span>
+<span class="fc" id="L30">		this.repo = repo;</span>
+<span class="fc" id="L31">	}</span>
+
+	@Override
+	public OperacionExitosa crearOrden(Orden dto) {
+<span class="fc" id="L35">		OrdenDto body = new OrdenDto(dto.origen(), dto.destino());</span>
+<span class="fc" id="L36">		body.setStatus(&quot;CREATED&quot;);</span>
+<span class="fc" id="L37">		return new OperacionExitosa(repo.save(body));</span>
+	}
+
+	@Override
+	public Object actualizaOrden(UUID id, String estatus) {
+<span class="fc bfc" id="L42" title="All 2 branches covered.">		if (repo.existsById(id)) {</span>
+<span class="fc" id="L43">			Optional&lt;OrdenDto&gt; dto = repo.findById(id);</span>
+<span class="fc" id="L44">			dto.get().setStatus(estatus);</span>
+<span class="fc" id="L45">			repo.save(dto.get());</span>
+<span class="fc" id="L46">			return new OperacionExitosa(dto.get());</span>
+		} else {
+
+<span class="fc" id="L49">			throw new GenericException(List.of(Constantes.MSJ_404), EnumMessage.E404);</span>
+		}
+	}
+
+	@Override
+	public Object consultaId(UUID id) {
+
+<span class="fc bfc" id="L56" title="All 2 branches covered.">		if (repo.existsById(id)) {</span>
+<span class="fc" id="L57">			Optional&lt;OrdenDto&gt; dto = repo.findById(id);</span>
+<span class="fc" id="L58">			return new OperacionExitosa(dto.get());</span>
+		} else {
+
+<span class="fc" id="L61">			throw new GenericException(List.of(Constantes.MSJ_404), EnumMessage.E404);</span>
+		}
+	}
+
+	@Override
+	public ResponseEntity&lt;OperacionExitosa&gt; consulta(UUID id, String estatus, String fecha, String origen,
+			String destino) {
+		try {
+<span class="fc" id="L69">			OrdenDto dto = new OrdenDto(id, estatus, fecha, origen, destino);</span>
+<span class="fc" id="L70">			Example&lt;OrdenDto&gt; examp = Example.of(dto);</span>
+<span class="fc" id="L71">			List&lt;OrdenDto&gt; lista = repo.findAll(examp);</span>
+
+<span class="fc bfc" id="L73" title="All 2 branches covered.">			if (lista.size() != 0) {</span>
+<span class="fc" id="L74">				OperacionExitosa op = new OperacionExitosa(lista.get(0));</span>
+<span class="fc" id="L75">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.OK);</span>
+			} else {
+
+<span class="fc" id="L78">				OperacionExitosa op = new OperacionExitosa();</span>
+<span class="fc" id="L79">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.NO_CONTENT);</span>
+			}
+
+<span class="fc" id="L82">		} catch (Exception e) {</span>
+<span class="fc" id="L83">			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);</span>
+		}
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

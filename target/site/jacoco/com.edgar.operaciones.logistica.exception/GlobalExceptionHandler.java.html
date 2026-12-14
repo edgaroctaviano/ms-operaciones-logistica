@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.edgar.operaciones.logistica.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package com.edgar.operaciones.logistica.exception;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import com.edgar.operaciones.logistica.dto.registry.OperacionExitosa;
+
+@ControllerAdvice
+<span class="nc" id="L13">public class GlobalExceptionHandler {</span>
+
+	@ExceptionHandler(value = { MethodArgumentNotValidException.class })
+	public ResponseEntity&lt;OperacionExitosa&gt; handleValidation(MethodArgumentNotValidException ex) {
+<span class="nc" id="L17">		OperacionExitosa op = new OperacionExitosa(EnumMessage.E400,</span>
+<span class="nc" id="L18">				List.of(ex.getBindingResult().getFieldError().getDefaultMessage()));</span>
+<span class="nc" id="L19">		return new ResponseEntity&lt;&gt;(op, EnumMessage.E400.getHttpStatus());</span>
+	}
+
+	@ExceptionHandler(value = { GenericException.class })
+	public ResponseEntity&lt;OperacionExitosa&gt; handleValidation(GenericException ex) {
+
+<span class="nc" id="L25">		OperacionExitosa op = new OperacionExitosa(ex.getEnumMensajes(), ex.getDetalles());</span>
+<span class="nc" id="L26">		return new ResponseEntity&lt;&gt;(op, ex.getEnumMensajes().getHttpStatus());</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

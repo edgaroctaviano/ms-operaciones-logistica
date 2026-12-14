@@ -38,8 +38,8 @@ public class ConductoresController {
 
 	}
 
-	@GetMapping("/activos")
-	public ResponseEntity<OperacionExitosa> creaConductor(@PathParam(value="id") UUID id) {
+	@GetMapping
+	public ResponseEntity<OperacionExitosa> buscaConductor(@PathParam(value="id") UUID id) {
 
 		return serv.buscaConductor(true, id);
 	}

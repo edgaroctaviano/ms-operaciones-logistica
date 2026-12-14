@@ -42,7 +42,9 @@ public class ConductorServiceImpl implements ConductoresService {
 			if (listActivo.size() != 0 || listInativo.size() != 0) {
 				OperacionExitosa op = new OperacionExitosa(List.of("Conductor con licencia existente"));
 				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
-			} else {
+			}
+			//
+			else {
 				OperacionExitosa op = new OperacionExitosa(repo.save(dto));
 				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
 			}
@@ -55,18 +57,25 @@ public class ConductorServiceImpl implements ConductoresService {
 
 	@Override
 	public ResponseEntity<OperacionExitosa> buscaConductor(boolean activo, UUID id) {
-		OperacionExitosa op = null;
-		ConductorDto dto = new ConductorDto(activo, id);
-		Example<ConductorDto> examp = Example.of(dto);
+		try {
 
-		List<ConductorDto> list = repo.findAll(examp);
+			OperacionExitosa op = null;
+			ConductorDto dto = new ConductorDto(activo, id);
+			Example<ConductorDto> examp = Example.of(dto);
 
-		if (list.size() != 0) {
-			op = new OperacionExitosa(list);
-			return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
+			List<ConductorDto> list = repo.findAll(examp);
+
+			if (list.size() != 0) {
+				op = new OperacionExitosa(list);
+				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
+			}
+
+			return new ResponseEntity<OperacionExitosa>(op, HttpStatus.NO_CONTENT);
 		}
-
-		return new ResponseEntity<OperacionExitosa>(op, HttpStatus.NO_CONTENT);
+		//
+		catch (Exception e) {
+			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);
+		}
 	}
 
 	@Override
@@ -78,11 +87,15 @@ public class ConductorServiceImpl implements ConductoresService {
 				dto.get().setActivo(activo);
 				repo.save(dto.get());
 				return new OperacionExitosa(dto.get());
-			} else {
+			}
+			//
+			else {
 
 				throw new GenericException(List.of(Constantes.MSJ_404), EnumMessage.E404);
 			}
-		} catch (Exception e) {
+		}
+		//
+		catch (Exception e) {
 			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);
 		}
 	}

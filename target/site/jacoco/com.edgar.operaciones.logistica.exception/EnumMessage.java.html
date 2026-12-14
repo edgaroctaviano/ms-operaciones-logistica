@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnumMessage.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.edgar.operaciones.logistica.exception</a> &gt; <span class="el_source">EnumMessage.java</span></div><h1>EnumMessage.java</h1><pre class="source lang-java linenums">package com.edgar.operaciones.logistica.exception;
+
+import org.springframework.http.HttpStatus;
+
+import lombok.Getter;
+
+@Getter
+public enum EnumMessage {
+
+<span class="fc" id="L10">	E400(HttpStatus.BAD_REQUEST.value() + &quot;.&quot;, EnumMessage.E400_MENSAJE, HttpStatus.BAD_REQUEST),</span>
+
+<span class="fc" id="L12">	E401(HttpStatus.UNAUTHORIZED.value() + &quot;.&quot;, EnumMessage.E401_MENSAJE, HttpStatus.UNAUTHORIZED),</span>
+
+<span class="fc" id="L14">	E404(HttpStatus.NOT_FOUND.value() + &quot;.&quot;, EnumMessage.E404_MENSAJE, HttpStatus.NOT_FOUND),</span>
+
+<span class="fc" id="L16">	E500(HttpStatus.INTERNAL_SERVER_ERROR.value() + &quot;.&quot;, EnumMessage.E500_MENSAJE, HttpStatus.INTERNAL_SERVER_ERROR);</span>
+
+	public static final String E401_MENSAJE = &quot;No autorizado.&quot;;
+	public static final String E400_MENSAJE = &quot;Solicitud invalida.&quot;;
+	public static final String E404_MENSAJE = &quot;Información no encontrada, favor de validar.&quot;;
+<span class="fc" id="L21">	public static final String E500_MENSAJE = &quot;Problema interno en el servidor, favor de validar.&quot;;</span>
+	private final String codigo;
+	private final String mensaje;
+	private final HttpStatus httpStatus;
+
+<span class="fc" id="L26">	EnumMessage(String codigo, String mensaje, HttpStatus httpStatus) {</span>
+
+<span class="fc" id="L28">		this.codigo = codigo;</span>
+<span class="fc" id="L29">		this.mensaje = mensaje;</span>
+<span class="fc" id="L30">		this.httpStatus = httpStatus;</span>
+<span class="fc" id="L31">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

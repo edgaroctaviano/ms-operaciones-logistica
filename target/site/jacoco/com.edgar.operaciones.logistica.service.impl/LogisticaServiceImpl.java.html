@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogisticaServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.edgar.operaciones.logistica.service.impl</a> &gt; <span class="el_source">LogisticaServiceImpl.java</span></div><h1>LogisticaServiceImpl.java</h1><pre class="source lang-java linenums">package com.edgar.operaciones.logistica.service.impl;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.data.domain.Example;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.edgar.operaciones.logistica.dto.LogisticaDto;
+import com.edgar.operaciones.logistica.dto.registry.OperacionExitosa;
+import com.edgar.operaciones.logistica.repository.LogisticaRepository;
+import com.edgar.operaciones.logistica.service.LogisticaService;
+
+@Service
+public class LogisticaServiceImpl implements LogisticaService {
+
+	private final LogisticaRepository repo;
+	private final ConductorServiceImpl cond;
+	private final OrderServiceImpl ord;
+
+<span class="fc" id="L23">	public LogisticaServiceImpl(LogisticaRepository repo, ConductorServiceImpl cond, OrderServiceImpl ord) {</span>
+<span class="fc" id="L24">		this.repo = repo;</span>
+<span class="fc" id="L25">		this.cond = cond;</span>
+<span class="fc" id="L26">		this.ord = ord;</span>
+<span class="fc" id="L27">	}</span>
+
+	@Override
+	public ResponseEntity&lt;OperacionExitosa&gt; creaLogistica(UUID idConductor, UUID idOrden) {
+<span class="fc" id="L31">		LogisticaDto logis = null;</span>
+
+<span class="fc" id="L33">		ResponseEntity&lt;OperacionExitosa&gt; orden = ord.consulta(idOrden, &quot;CREATED&quot;, null, null, null);</span>
+<span class="fc" id="L34">		ResponseEntity&lt;OperacionExitosa&gt; conductor = cond.buscaConductor(true, idConductor);</span>
+
+<span class="pc bpc" id="L36" title="1 of 4 branches missed.">		if (orden.getBody().getResultado() != null &amp;&amp; conductor.getBody().getResultado() != null) {</span>
+
+<span class="fc" id="L38">			LogisticaDto dto = new LogisticaDto(idConductor, idOrden);</span>
+<span class="fc" id="L39">			Example&lt;LogisticaDto&gt; examp = Example.of(dto);</span>
+<span class="fc" id="L40">			List&lt;LogisticaDto&gt; lista = repo.findAll(examp);</span>
+
+<span class="fc bfc" id="L42" title="All 2 branches covered.">			if (lista.size() != 0) {</span>
+
+<span class="fc" id="L44">				OperacionExitosa op = new OperacionExitosa(List.of(&quot;Logistica con orden y conductor existente&quot;));</span>
+<span class="fc" id="L45">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.OK);</span>
+			} else {
+<span class="fc" id="L47">				logis = new LogisticaDto(null, null, null, idConductor, idOrden);</span>
+<span class="fc" id="L48">				OperacionExitosa op = new OperacionExitosa(repo.save(logis));</span>
+<span class="fc" id="L49">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.CREATED);</span>
+			}
+
+		}
+<span class="fc" id="L53">		OperacionExitosa op = new OperacionExitosa(</span>
+<span class="fc" id="L54">				&quot;No existe el Id de Orden o Id de Conductor que introduciste, favor de validar&quot;);</span>
+<span class="fc" id="L55">		return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.CREATED);</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

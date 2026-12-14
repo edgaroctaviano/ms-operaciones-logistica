@@ -1,0 +1,361 @@
+{
+  "info": {
+    "_postman_id": "a9578257-97b4-4d5f-a66b-c1a75b0a7896",
+    "name": "operaciones-logistica",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16524832"
+  },
+  "item": [
+    {
+      "name": "Ordenes",
+      "item": [
+        {
+          "name": "Ordenes",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"origen\": \"cdmx\",\n    \"destino\": \"veracruz\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes/crear/dbdadcb8-0bc6-413e-8d08-57b7b71cea49",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes",
+                "crear",
+                "dbdadcb8-0bc6-413e-8d08-57b7b71cea49"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transito",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes/transito/dbdadcb8-0bc6-413e-8d08-57b7b71cea49",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes",
+                "transito",
+                "dbdadcb8-0bc6-413e-8d08-57b7b71cea49"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "entrega",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes/entrega/dbdadcb8-0bc6-413e-8d08-57b7b71cea49",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes",
+                "entrega",
+                "dbdadcb8-0bc6-413e-8d08-57b7b71cea49"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cancelar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes/cancelar/dbdadcb8-0bc6-413e-8d08-57b7b71cea49",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes",
+                "cancelar",
+                "dbdadcb8-0bc6-413e-8d08-57b7b71cea49"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "busqueda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/ordenes?estatus=CREATED",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "ordenes"
+              ],
+              "query": [
+                {
+                  "key": "estatus",
+                  "value": "CREATED"
+                },
+                {
+                  "key": "fecha",
+                  "value": "13/12/26, 23:17",
+                  "disabled": true
+                },
+                {
+                  "key": "origen",
+                  "value": "puebla",
+                  "disabled": true
+                },
+                {
+                  "key": "destino",
+                  "value": "cdmx",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conductores",
+      "item": [
+        {
+          "name": "conductores",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Edgar Octaviano\",\n    \"numeroLicencia\": \"2221054764\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/conductores",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "conductores"
+              ],
+              "query": [
+                {
+                  "key": "estatus",
+                  "value": "CREATED",
+                  "disabled": true
+                },
+                {
+                  "key": "fecha",
+                  "value": "13/12/26, 23:17",
+                  "disabled": true
+                },
+                {
+                  "key": "origen",
+                  "value": "puebla",
+                  "disabled": true
+                },
+                {
+                  "key": "destino",
+                  "value": "cdmx",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "conductores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Edgar Octaviano\",\n    \"numeroLicencia\": \"2221054764\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/conductores/activos",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "conductores",
+                "activos"
+              ],
+              "query": [
+                {
+                  "key": "estatus",
+                  "value": "CREATED",
+                  "disabled": true
+                },
+                {
+                  "key": "fecha",
+                  "value": "13/12/26, 23:17",
+                  "disabled": true
+                },
+                {
+                  "key": "origen",
+                  "value": "puebla",
+                  "disabled": true
+                },
+                {
+                  "key": "destino",
+                  "value": "cdmx",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "conductores",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Edgar Octaviano\",\n    \"numeroLicencia\": \"2221054764\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/conductores/b378b3f0-fb2f-4dc8-a005-d79e12a0e8a8?activo=false",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "conductores",
+                "b378b3f0-fb2f-4dc8-a005-d79e12a0e8a8"
+              ],
+              "query": [
+                {
+                  "key": "activo",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Logistica",
+      "item": [
+        {
+          "name": "logistica",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/operaciones-logistica/asignaciones?idConductor=f595f0cb-059d-4047-aeb5-73c4e6a0509b&idOrden=1a3edaca-4f73-41db-be2f-b0251482b3f3",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "operaciones-logistica",
+                "asignaciones"
+              ],
+              "query": [
+                {
+                  "key": "idConductor",
+                  "value": "f595f0cb-059d-4047-aeb5-73c4e6a0509b"
+                },
+                {
+                  "key": "idOrden",
+                  "value": "1a3edaca-4f73-41db-be2f-b0251482b3f3"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Estatus",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/operaciones-logistica/estatus",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "operaciones-logistica",
+            "estatus"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

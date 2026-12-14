@@ -43,7 +43,9 @@ public class LogisticaServiceImpl implements LogisticaService {
 
 				OperacionExitosa op = new OperacionExitosa(List.of("Logistica con orden y conductor existente"));
 				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
-			} else {
+			}
+			//
+			else {
 				logis = new LogisticaDto(null, null, null, idConductor, idOrden);
 				OperacionExitosa op = new OperacionExitosa(repo.save(logis));
 				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.CREATED);

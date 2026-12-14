@@ -72,7 +72,7 @@ public class OrdenesController {
 	public Object consultaOrdenFiltros(@PathParam(value="id") UUID id, @PathParam(value = "status") String estatus, @PathParam(value = "fecha") String fecha,
 			@PathParam(value = "origen") String origen, @PathParam(value = "destino") String destino) {
 
-		return service.consulta(null,estatus, fecha, origen, destino);
+		return service.consulta(id,estatus, fecha, origen, destino);
 	}
 
 }

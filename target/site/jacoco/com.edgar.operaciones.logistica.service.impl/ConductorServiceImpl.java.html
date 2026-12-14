@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConductorServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">com.edgar.operaciones.logistica.service.impl</a> &gt; <span class="el_source">ConductorServiceImpl.java</span></div><h1>ConductorServiceImpl.java</h1><pre class="source lang-java linenums">package com.edgar.operaciones.logistica.service.impl;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.domain.Example;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.edgar.operaciones.logistica.constantes.Constantes;
+import com.edgar.operaciones.logistica.dto.ConductorDto;
+import com.edgar.operaciones.logistica.dto.registry.OperacionExitosa;
+import com.edgar.operaciones.logistica.exception.EnumMessage;
+import com.edgar.operaciones.logistica.exception.GenericException;
+import com.edgar.operaciones.logistica.model.Conductor;
+import com.edgar.operaciones.logistica.repository.ConductoresRepository;
+import com.edgar.operaciones.logistica.service.ConductoresService;
+
+@Service
+public class ConductorServiceImpl implements ConductoresService {
+
+	private final ConductoresRepository repo;
+
+	public ConductorServiceImpl(ConductoresRepository repo) {
+<span class="fc" id="L27">		super();</span>
+<span class="fc" id="L28">		this.repo = repo;</span>
+<span class="fc" id="L29">	}</span>
+
+	@Override
+	public ResponseEntity&lt;OperacionExitosa&gt; creaConductor(Conductor body) {
+		try {
+
+<span class="fc" id="L35">			ConductorDto dto = new ConductorDto(body.nombre(), body.numeroLicencia(), true);</span>
+<span class="fc" id="L36">			ConductorDto activo = new ConductorDto(body.numeroLicencia(), true);</span>
+<span class="fc" id="L37">			ConductorDto inactivo = new ConductorDto(body.numeroLicencia(), false);</span>
+<span class="fc" id="L38">			Example&lt;ConductorDto&gt; exampA = Example.of(activo);</span>
+<span class="fc" id="L39">			Example&lt;ConductorDto&gt; exampI = Example.of(inactivo);</span>
+<span class="fc" id="L40">			List&lt;ConductorDto&gt; listActivo = repo.findAll(exampA);</span>
+<span class="fc" id="L41">			List&lt;ConductorDto&gt; listInativo = repo.findAll(exampI);</span>
+<span class="fc bfc" id="L42" title="All 4 branches covered.">			if (listActivo.size() != 0 || listInativo.size() != 0) {</span>
+<span class="fc" id="L43">				OperacionExitosa op = new OperacionExitosa(List.of(&quot;Conductor con licencia existente&quot;));</span>
+<span class="fc" id="L44">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.OK);</span>
+			} else {
+<span class="fc" id="L46">				OperacionExitosa op = new OperacionExitosa(repo.save(dto));</span>
+<span class="fc" id="L47">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.OK);</span>
+			}
+		}
+		//
+<span class="fc" id="L51">		catch (Exception e) {</span>
+<span class="fc" id="L52">			throw new GenericException(List.of(e.getMessage()), EnumMessage.E500);</span>
+		}
+	}
+
+	@Override
+	public ResponseEntity&lt;OperacionExitosa&gt; buscaConductor(boolean activo, UUID id) {
+		try {
+
+<span class="fc" id="L60">			OperacionExitosa op = null;</span>
+<span class="fc" id="L61">			ConductorDto dto = new ConductorDto(activo, id);</span>
+<span class="fc" id="L62">			Example&lt;ConductorDto&gt; examp = Example.of(dto);</span>
+
+<span class="fc" id="L64">			List&lt;ConductorDto&gt; list = repo.findAll(examp);</span>
+
+<span class="fc bfc" id="L66" title="All 2 branches covered.">			if (list.size() != 0) {</span>
+<span class="fc" id="L67">				op = new OperacionExitosa(list);</span>
+<span class="fc" id="L68">				return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.OK);</span>
+			}
+
+<span class="fc" id="L71">			return new ResponseEntity&lt;OperacionExitosa&gt;(op, HttpStatus.NO_CONTENT);</span>
+<span class="fc" id="L72">		} catch (Exception e) {</span>
+<span class="fc" id="L73">			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);</span>
+		}
+	}
+
+	@Override
+	public OperacionExitosa actualizaConductor(UUID id, boolean activo) {
+		try {
+
+<span class="fc bfc" id="L81" title="All 2 branches covered.">			if (repo.existsById(id)) {</span>
+<span class="fc" id="L82">				Optional&lt;ConductorDto&gt; dto = repo.findById(id);</span>
+<span class="fc" id="L83">				dto.get().setActivo(activo);</span>
+<span class="fc" id="L84">				repo.save(dto.get());</span>
+<span class="fc" id="L85">				return new OperacionExitosa(dto.get());</span>
+			} else {
+
+<span class="fc" id="L88">				throw new GenericException(List.of(Constantes.MSJ_404), EnumMessage.E404);</span>
+			}
+<span class="fc" id="L90">		} catch (Exception e) {</span>
+<span class="fc" id="L91">			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
