@@ -2,6 +2,8 @@ package com.edgar.operaciones.logistica.service;
 
 import java.util.UUID;
 
+import org.springframework.http.ResponseEntity;
+
 import com.edgar.operaciones.logistica.dto.registry.OperacionExitosa;
 import com.edgar.operaciones.logistica.model.Orden;
 
@@ -13,6 +15,6 @@ public interface OrderService {
 
 	public Object consultaId(UUID id);
 
-	public Object consulta(String estatus, String fecha, String origen, String destino);
+	public ResponseEntity<OperacionExitosa> consulta(String estatus, String fecha, String origen, String destino);
 
 }

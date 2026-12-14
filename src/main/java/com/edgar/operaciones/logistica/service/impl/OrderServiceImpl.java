@@ -5,6 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.domain.Example;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.edgar.operaciones.logistica.constantes.Constantes;
@@ -75,12 +77,21 @@ public class OrderServiceImpl implements OrderService {
 	}
 
 	@Override
-	public Object consulta(String estatus, String fecha, String origen, String destino) {
+	public ResponseEntity<OperacionExitosa> consulta(String estatus, String fecha, String origen, String destino) {
 		try {
 			OrdenDto dto = new OrdenDto(estatus, fecha, origen, destino);
 			Example<OrdenDto> examp = Example.of(dto);
+			List<OrdenDto> lista = repo.findAll(examp);
+			
+			if(lista.size() != 0) {
+				OperacionExitosa op = new OperacionExitosa(lista.get(0));
+				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.OK);
+			}
+			else {
 
-			return repo.findAll(examp);
+				OperacionExitosa op = new OperacionExitosa();
+				return new ResponseEntity<OperacionExitosa>(op, HttpStatus.NO_CONTENT);
+			}
 
 		} catch (Exception e) {
 			throw new GenericException(List.of(Constantes.MSJ_500), EnumMessage.E500);
